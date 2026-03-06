@@ -1,0 +1,68 @@
+// ===== ПЕРЕМЕННЫЕ (минимум 2, как требует задание) =====
+$primary-color: #3498db;
+$card-bg: #ffffff;
+$text-color: #333333;
+$border-radius: 12px;
+
+// ===== МИКСИН для кнопки (минимум 1) =====
+// Принимает цвет фона и делает универсальную кнопку
+@mixin button($bg-color) {
+  display: inline-block;
+  padding: 10px 20px;
+  background: $bg-color;
+  color: white;
+  border-radius: $border-radius;
+  text-decoration: none;
+  font-size: 14px;
+  &:hover {
+    background: darken($bg-color, 10%);
+  }
+}
+
+// ===== КАРТОЧКА (вложенная структура селекторов) =====
+.card {
+  width: 300px;
+  background: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  // Вложенный элемент — изображение
+  &__image {
+    width: 100%;
+    display: block;
+  }
+
+  // Вложенный элемент — тело карточки
+  &__body {
+    padding: 16px;
+  }
+
+  // Вложенный элемент — заголовок
+  &__title {
+    font-size: 20px;
+    color: $text-color;
+    margin-bottom: 8px;
+  }
+
+  // Вложенный элемент — описание
+  &__description {
+    font-size: 14px;
+    color: lighten($text-color, 30%);
+    margin-bottom: 16px;
+  }
+}
+
+// ===== КНОПКА — подключаем миксин =====
+.btn {
+  @include button($primary-color);
+}
+// ```
+
+// ---
+
+// ## Шаг 5 — Компиляция
+
+// Открой терминал **в папке проекта** и запусти команду, которая будет автоматически перекомпилировать файл при каждом сохранении:
+// ```
+// sass --watch styles.scss:styles.css
